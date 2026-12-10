@@ -1,0 +1,488 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "intercom.io",
+        "intercomcdn.com",
+        "intercomassets.com",
+        "drift.com",
+        "driftt.com",
+        "driftcdn.com",
+        "zopim.com",
+        "zopim.io",
+        "tawk.to",
+        "livechatinc.com",
+        "crisp.chat",
+        "tidio.co",
+        "tidiochat.com",
+        "olark.com",
+        "freshchat.com",
+        "usemessages.com",
+        "smartsupp.com",
+        "smartsuppchat.com",
+        "smartsuppcdn.com",
+        "jivosite.com",
+        "jivochat.com",
+        "lpsnmedia.net",
+        "liveperson.net",
+        "chatra.io",
+        "purechat.com",
+        "ada.support",
+        "qualified.com",
+        "gorgias.chat",
+        "kustomerapp.com",
+        "userlike.com",
+        "userlike-cdn-widgets.s3-eu-west-1.amazonaws.com",
+        "chaport.com",
+        "getbreakout.ai",
+        "reamaze.com",
+        "reamaze.io",
+        "comm100.com",
+        "comm100.io",
+        "kommunicate.io",
+        "helpcrunch.com",
+        "getgist.com",
+        "landbot.io",
+        "trengo.eu",
+        "zohopublic.com"
+      ],
+      "domainType": "thirdParty",
+      "resourceTypes": [
+        "script",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket",
+        "stylesheet",
+        "image",
+        "font",
+        "media",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||static.zdassets.com/ekr/",
+      "resourceTypes": [
+        "script",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket",
+        "stylesheet",
+        "image",
+        "font",
+        "media",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||ekr.zdassets.com^",
+      "resourceTypes": [
+        "script",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket",
+        "stylesheet",
+        "image",
+        "font",
+        "media",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||widget-mediator.zopim.com^",
+      "resourceTypes": [
+        "script",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket",
+        "stylesheet",
+        "image",
+        "font",
+        "media",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 5,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||api.hubspot.com/livechat-public",
+      "resourceTypes": [
+        "script",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket",
+        "stylesheet",
+        "image",
+        "font",
+        "media",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 6,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||app.hubspot.com/conversations-visitor",
+      "resourceTypes": [
+        "script",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket",
+        "stylesheet",
+        "image",
+        "font",
+        "media",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 7,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||widget.freshworks.com^",
+      "resourceTypes": [
+        "script",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket",
+        "stylesheet",
+        "image",
+        "font",
+        "media",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 8,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||salesiq.zoho.com^",
+      "resourceTypes": [
+        "script",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket",
+        "stylesheet",
+        "image",
+        "font",
+        "media",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 9,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||salesiq.zoho.eu^",
+      "resourceTypes": [
+        "script",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket",
+        "stylesheet",
+        "image",
+        "font",
+        "media",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 10,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||beacon-v2.helpscout.net^",
+      "resourceTypes": [
+        "script",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket",
+        "stylesheet",
+        "image",
+        "font",
+        "media",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 11,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "xfbml.customerchat.js",
+      "resourceTypes": [
+        "script",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket",
+        "stylesheet",
+        "image",
+        "font",
+        "media",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 12,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||service.force.com/embeddedservice",
+      "resourceTypes": [
+        "script",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket",
+        "stylesheet",
+        "image",
+        "font",
+        "media",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 13,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||connect.podium.com^",
+      "resourceTypes": [
+        "script",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket",
+        "stylesheet",
+        "image",
+        "font",
+        "media",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 14,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||cdn.gladly.com/chat-sdk",
+      "resourceTypes": [
+        "script",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket",
+        "stylesheet",
+        "image",
+        "font",
+        "media",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 15,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||chat-assets.frontapp.com^",
+      "resourceTypes": [
+        "script",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket",
+        "stylesheet",
+        "image",
+        "font",
+        "media",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 16,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||cdn.botpress.cloud^",
+      "resourceTypes": [
+        "script",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket",
+        "stylesheet",
+        "image",
+        "font",
+        "media",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 17,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||cdn.voiceflow.com/widget",
+      "resourceTypes": [
+        "script",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket",
+        "stylesheet",
+        "image",
+        "font",
+        "media",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 18,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||www.chatbase.co/embed",
+      "resourceTypes": [
+        "script",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket",
+        "stylesheet",
+        "image",
+        "font",
+        "media",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 19,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||static.widget.trengo.eu^",
+      "resourceTypes": [
+        "script",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket",
+        "stylesheet",
+        "image",
+        "font",
+        "media",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 20,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||js.hubspot.com/web-interactives-embed.js",
+      "resourceTypes": [
+        "script",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket",
+        "stylesheet",
+        "image",
+        "font",
+        "media",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 21,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "hs-web-interactive-",
+      "resourceTypes": [
+        "script",
+        "sub_frame",
+        "xmlhttprequest",
+        "websocket",
+        "stylesheet",
+        "image",
+        "font",
+        "media",
+        "other"
+      ]
+    }
+  }
+]

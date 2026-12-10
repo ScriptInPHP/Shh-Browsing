@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Shh-Browsing – Options</title>
+<style>
+  body { font: 14px/1.5 system-ui, sans-serif; max-width: 720px; margin: 32px auto; padding: 0 16px; color: #222; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 15px; margin-top: 28px; }
+  textarea { width: 100%; height: 140px; font: 13px ui-monospace, monospace; box-sizing: border-box; }
+  p.hint { color: #666; margin: 4px 0 8px; }
+  button { padding: 6px 16px; font-size: 14px; margin-top: 16px; }
+  #status { margin-left: 10px; color: #1e7e34; }
+  ul.sitelist { padding-left: 18px; }
+  ul.sitelist button { margin: 0 0 0 8px; padding: 0 6px; font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>Shh-Browsing</h1>
+<p>Settings sync to every computer where you're signed in to Chrome with this extension installed.</p>
+<p>Click the toolbar button to switch chat on or off everywhere. Right-click it to always allow chat on one site.</p>
+
+<h2>Blocking</h2>
+<label><input type="checkbox" id="ads"> Block ads &amp; trackers (ad networks, analytics, session recorders, social pixels)</label><br>
+<label><input type="checkbox" id="annoy"> Block popups: email/SMS signup, surveys, push-notification prompts, autoplay video players</label><br>
+<label><input type="checkbox" id="cookies"> Automatically click "Reject all" on cookie/tracking consent banners and hide them</label>
+<p class="hint">All three are also on the toolbar button's right-click menu. Reload open pages after changing.</p>
+
+<h2>Ad &amp; tracker lists</h2>
+<p id="liststatus" class="hint">Checking…</p>
+<button id="checklists">Check for list updates now</button><span id="liststatus2"></span>
+
+<h2>Sites where all blocking is paused</h2>
+<ul id="pause" class="sitelist"></ul>
+
+<h2>Sites where chat is always allowed</h2>
+<ul id="allow" class="sitelist"></ul>
+
+<h2>Extra chat elements to hide</h2>
+<p class="hint">One CSS selector per line, for a chat box the built-in list misses. Example: <code>#my-site-chat-bubble</code></p>
+<textarea id="selectors" spellcheck="false"></textarea>
+
+<h2>Extra chat domains to block</h2>
+<p class="hint">One domain per line. Blocked only when another site loads it, so the vendor's own site keeps working. Example: <code>examplechatvendor.com</code></p>
+<textarea id="domains" spellcheck="false"></textarea>
+
+<button id="save">Save</button><span id="status"></span>
+<script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+[
+ {
+  "id": 1,
+  "priority": 3,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "requestDomains": [
+    "aimtell.com",
+    "aniview.com",
+    "anyclip.com",
+    "attentivemobile.com",
+    "attn.tv",
+    "cleverpush.com",
+    "connatix.com",
+    "convertflow.co",
+    "ex.co",
+    "feedbackify.com",
+    "foresee.com",
+    "getsitecontrol.com",
+    "gravitec.net",
+    "hellobar.com",
+    "hotjar.com",
+    "hotjar.io",
+    "hsleadflows.net",
+    "iperceptions.com",
+    "izooto.com",
+    "justuno.com",
+    "jwpltx.com",
+    "kampyle.com",
+    "mailmunch.co",
+    "notix.io",
+    "omappapi.com",
+    "onesignal.com",
+    "optimonk.com",
+    "optinmonster.com",
+    "playbuzz.com",
+    "popt.in",
+    "poptin.com",
+    "primis.tech",
+    "privy.com",
+    "pushalert.co",
+    "pushcrew.com",
+    "pushengage.com",
+    "pushowl.com",
+    "qualaroo.com",
+    "sendpulse.com",
+    "siteintercept.qualtrics.com",
+    "sleeknote.com",
+    "spin-a-sale.com",
+    "spotxchange.com",
+    "springserve.com",
+    "subscribers.com",
+    "sumo.com",
+    "surveymonkey.com",
+    "survicate.com",
+    "truepush.com",
+    "usabilla.com",
+    "vi.ai",
+    "vidazoo.com",
+    "vidoomy.com",
+    "webpushr.com",
+    "wheelio-app.com",
+    "wisepops.com",
+    "wisepops.net"
+   ],
+   "domainType": "thirdParty",
+   "resourceTypes": [
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "websocket",
+    "stylesheet",
+    "image",
+    "font",
+    "media",
+    "ping",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 2,
+  "priority": 3,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "urlFilter": "||static.klaviyo.com/onsite/js/",
+   "resourceTypes": [
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "websocket",
+    "stylesheet",
+    "image",
+    "font",
+    "media",
+    "ping",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 3,
+  "priority": 3,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "urlFilter": "||chimpstatic.com/mcjs-connected/",
+   "resourceTypes": [
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "websocket",
+    "stylesheet",
+    "image",
+    "font",
+    "media",
+    "ping",
+    "other"
+   ]
+  }
+ },
+ {
+  "id": 4,
+  "priority": 3,
+  "action": {
+   "type": "block"
+  },
+  "condition": {
+   "urlFilter": "||widget.surveymonkey.com^",
+   "resourceTypes": [
+    "script",
+    "sub_frame",
+    "xmlhttprequest",
+    "websocket",
+    "stylesheet",
+    "image",
+    "font",
+    "media",
+    "ping",
+    "other"
+   ]
+  }
+ }
+]

@@ -1,0 +1,45 @@
+name: Build extension files and block lists
+
+on:
+  schedule:
+    - cron: '37 9 * * 1'      # every Monday, 09:37 UTC: refresh block lists
+  workflow_dispatch: {}        # "Run workflow" button for a manual refresh
+  push:
+    branches: [main]
+    paths:                     # rebuild when the generators change
+      - 'tools/**'
+      - '.github/workflows/**'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Pillow (icons)
+        run: pip install pillow
+      - name: Icons
+        run: python tools/make_icons.py
+      - name: Curated rulesets (chat, ads, popups)
+        working-directory: extension
+        run: |
+          python ../tools/gen_chat_rules.py
+          python ../tools/gen_extra_rules.py ../tools/turtlecute_hosts.txt
+      - name: EasyList / EasyPrivacy / Peter Lowe
+        run: python tools/build_lists.py
+      - name: Commit if changed
+        run: |
+          git config user.name  "shh-browsing-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add lists/ extension/
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+          else
+            git commit -m "Build extension files and block lists $(date -u +%Y-%m-%d)"
+            git push
+          fi
