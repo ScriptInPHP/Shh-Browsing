@@ -86,7 +86,7 @@ Justification if asked: "The extension downloads only a JSON file of declarative
 - I do not use or transfer user data to determine creditworthiness or for lending purposes
 
 **Privacy policy URL:**
-`https://github.com/ScriptInPHP/Shh-browsing/blob/main/PRIVACY.md`
+`https://github.com/ScriptInPHP/Shh-Browsing/blob/main/PRIVACY.md`
 
 ---
 

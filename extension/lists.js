@@ -9,7 +9,7 @@
 //
 // Only filter DATA is downloaded — never code — which is what Chrome Web Store policy allows.
 
-const LIST_BASE = 'https://raw.githubusercontent.com/ScriptInPHP/Shh-browsing/main/lists/';
+const LIST_BASE = 'https://raw.githubusercontent.com/ScriptInPHP/Shh-Browsing/main/lists/';
 const LIST_ID_START = 100000;          // dynamic rule ids for downloaded lists: 100000+
 const LIST_MAX_RULES = 29000;          // Chrome allows 30,000 dynamic rules; leave room for ours
 const LIST_CHECK_MINUTES = 24 * 60;
