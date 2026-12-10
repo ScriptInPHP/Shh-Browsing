@@ -52,7 +52,7 @@ No accounts, no analytics, no data collection. The only thing it downloads is th
 **Language:** English
 
 **Graphics:**
-- Icon: `icons/off128.png` (already inside the zip)
+- Store icon (128×128, artwork padded to 96×96 as Google recommends): `store/store-icon-128.png`
 - Screenshot (1280×800): `screenshot-options-1280x800.png` (sent separately)
 - Small promo tile (440×280): `promo-440x280.png` (sent separately)
 
