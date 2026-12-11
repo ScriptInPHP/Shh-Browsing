@@ -111,12 +111,11 @@ def convert(line):
         cond.pop('excludedResourceTypes', None)
     else:
         if document or popup:
-            if allow:
-                return None
-            # Block the ad's page when it's opened as a pop-up/pop-under tab or navigation
-            types = types + ['main_frame']
-            if 'domainType' not in cond:
-                cond['domainType'] = 'thirdParty'
+            # Never block page loads (main_frame). Chrome can't tell an ad pop-up from a page
+            # the user opened themselves (bookmark, typed URL, restored tab), so these rules
+            # blocked real sites like ads.google.com. Pop-unders are still stopped because the
+            # scripts that open them are blocked by the ordinary network rules.
+            return None
         if types:
             cond['resourceTypes'] = sorted(set(types))
         elif excl_types:
