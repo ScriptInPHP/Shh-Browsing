@@ -7,7 +7,7 @@
   // "Reject / decline / necessary only" buttons for known consent platforms.
   // Clicking works even while the banner is hidden by our CSS.
   const REJECT_BUTTONS = [
-    '#onetrust-reject-all-handler', '.ot-pc-refuse-all-handler',                  // OneTrust
+    '#onetrust-reject-all-handler', '.ot-pc-refuse-all-handler',                  // OneTrust (second one: see NEEDS_BANNER)
     '#CybotCookiebotDialogBodyButtonDecline',                                    // Cookiebot
     '#CybotCookiebotDialogBodyLevelButtonLevelOptinDeclineAll',
     '#truste-consent-required', '.truste-consent-required',                      // TrustArc
@@ -29,6 +29,11 @@
     '#moove_gdpr_cookie_modal .mgbutton.moove-gdpr-infobar-reject-btn', '.moove-gdpr-infobar-reject-btn',
     '.cc-window .cc-deny'                                                        // Osano open-source cookieconsent
   ];
+
+  // Buttons that sit in a hidden preferences panel on EVERY page, even after the visitor has
+  // already chosen. Only click them while the platform's banner is actually on the page.
+  // (ups.com reloads itself on each click, so clicking every time caused an endless reload.)
+  const NEEDS_BANNER = { '.ot-pc-refuse-all-handler': '#onetrust-banner-sdk' };
 
   // Banners that live inside an open shadow root: [host, button inside it]
   const SHADOW_REJECT = [
@@ -97,8 +102,22 @@
     if (s) s.remove();
   }
 
+  // Safety net for any site that reloads after a reject click: at most 2 clicks per site
+  // per tab session. The banner stays hidden by CSS either way.
+  const COUNT_KEY = '__shh_cookie_rejects__';
+  const MAX_CLICKS = 2;
+  let clicksHere = 0;           // fallback when sessionStorage is unavailable
+  function underClickLimit() {
+    let n = clicksHere;
+    try { n = Math.max(n, Number(sessionStorage.getItem(COUNT_KEY)) || 0); } catch { /* storage blocked */ }
+    if (n >= MAX_CLICKS) return false;
+    clicksHere = n + 1;
+    try { sessionStorage.setItem(COUNT_KEY, String(n + 1)); } catch { /* storage blocked */ }
+    return true;
+  }
+
   function clickOnce(el) {
-    if (!el || clicked.has(el)) return false;
+    if (!el || clicked.has(el) || !underClickLimit()) return false;
     clicked.add(el);
     try { el.click(); return true; } catch { return false; }
   }
@@ -106,6 +125,7 @@
   function tryReject() {
     if (!active) return;
     for (const sel of REJECT_BUTTONS) {
+      if (NEEDS_BANNER[sel] && !document.querySelector(NEEDS_BANNER[sel])) continue;
       let el;
       try { el = document.querySelector(sel); } catch { continue; }
       if (el && clickOnce(el)) return;            // one platform per page is enough
