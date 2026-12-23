@@ -7,6 +7,7 @@ importScripts('lists.js');
 //   adsMode:         'on' (default) | 'off'  — ads & trackers
 //   annoyMode:       'on' (default) | 'off'  — email/survey/push/video popups
 //   cookieMode:      'reject' (default) | 'off'
+//   cookielist:      sites where cookie banners are left alone (not auto-rejected or hidden)
 //   customSelectors / customDomains: user additions for chat
 //
 // Rule priorities (higher wins):
@@ -19,11 +20,12 @@ const PAUSE_RULE_ID = 10003;
 const RESOURCE_TYPES = ['script', 'sub_frame', 'xmlhttprequest', 'websocket', 'stylesheet', 'image', 'font', 'media', 'other'];
 
 async function getState() {
-  const s = await chrome.storage.sync.get(['chatOff', 'allowlist', 'pauselist', 'customDomains', 'adsMode', 'annoyMode', 'cookieMode']);
+  const s = await chrome.storage.sync.get(['chatOff', 'allowlist', 'pauselist', 'customDomains', 'adsMode', 'annoyMode', 'cookieMode', 'cookielist']);
   return {
     chatOff: s.chatOff !== false,
     allowlist: s.allowlist || [],
     pauselist: s.pauselist || [],
+    cookielist: s.cookielist || [],
     adsOn: s.adsMode !== 'off',
     annoyOn: s.annoyMode !== 'off',
     cookiesOn: s.cookieMode !== 'off',
@@ -146,9 +148,14 @@ function updateMenu(host, st) {
   chrome.contextMenus.update('ads', { checked: st.adsOn }, ignore);
   chrome.contextMenus.update('annoy', { checked: st.annoyOn }, ignore);
   chrome.contextMenus.update('cookies', { checked: st.cookiesOn }, ignore);
+  chrome.contextMenus.update('cookie-site', {
+    title: host ? (onList(host, st.cookielist) ? `Auto-reject cookies on ${host} again` : `Don't auto-reject cookies on ${host}`) : "Don't auto-reject cookies on this site",
+    enabled: !!host && st.cookiesOn
+  }, ignore);
 }
 
-// Chrome allows 6 top-level items on the toolbar-button menu; this uses all 6.
+// Chrome allows 6 top-level items on the toolbar-button menu; this uses all 6,
+// so the two cookie items share a submenu.
 function createMenus() {
   chrome.contextMenus.removeAll(() => {
     const c = (o) => chrome.contextMenus.create(Object.assign({ contexts: ['action'] }, o), ignore);
@@ -156,7 +163,9 @@ function createMenus() {
     c({ id: 'pause-site', title: 'Pause all blocking on this site' });
     c({ id: 'ads', title: 'Block ads & trackers', type: 'checkbox', checked: true });
     c({ id: 'annoy', title: 'Block signup / survey / push / video popups', type: 'checkbox', checked: true });
-    c({ id: 'cookies', title: 'Auto-reject cookie banners', type: 'checkbox', checked: true });
+    c({ id: 'cookie-menu', title: 'Cookie banners' });
+    c({ id: 'cookies', parentId: 'cookie-menu', title: 'Auto-reject cookie banners', type: 'checkbox', checked: true });
+    c({ id: 'cookie-site', parentId: 'cookie-menu', title: "Don't auto-reject cookies on this site" });
     c({ id: 'options', title: 'Options…' });
     getState().then(st => updateMenu(null, st));
   });
@@ -205,6 +214,11 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
     await chrome.storage.sync.set({ allowlist: onList(host, st.allowlist) ? withoutHost(st.allowlist, host) : st.allowlist.concat(host) });
   } else if (id === 'pause-site') {
     await chrome.storage.sync.set({ pauselist: onList(host, st.pauselist) ? withoutHost(st.pauselist, host) : st.pauselist.concat(host) });
+  } else if (id === 'cookie-site') {
+    await chrome.storage.sync.set({ cookielist: onList(host, st.cookielist) ? withoutHost(st.cookielist, host) : st.cookielist.concat(host) });
+    await updateAllBadges();
+    reload(tab);
+    return;
   } else return;
   await syncRules();
   await updateAllBadges();

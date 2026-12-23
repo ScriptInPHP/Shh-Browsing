@@ -1,6 +1,7 @@
 // Cookie / tracking-consent banners: click "Reject all" when the consent
 // platform offers it, hide the banner either way, and undo any scroll lock.
-// Controlled by storage key cookieMode: 'reject' (default) or 'off'.
+// Controlled by storage key cookieMode: 'reject' (default) or 'off'. Sites in cookielist are
+// left alone: the banner shows normally and the visitor answers it.
 (() => {
   const STYLE_ID = '__chat_toggle_cookies__';
 
@@ -168,10 +169,11 @@
 
   addStyle();                                     // hide instantly, before storage answers
   const host = location.hostname.replace(/^www\./, '');
-  const paused = l => (l || []).some(d => host === d || host.endsWith('.' + d));
-  const decide = s => (s.cookieMode === 'off' || paused(s.pauselist) ? stop() : start());
-  chrome.storage.sync.get(['cookieMode', 'pauselist'], decide);
+  const listed = l => (l || []).some(d => host === d || host.endsWith('.' + d));
+  const decide = s => (s.cookieMode === 'off' || listed(s.pauselist) || listed(s.cookielist) ? stop() : start());
+  const KEYS = ['cookieMode', 'pauselist', 'cookielist'];
+  chrome.storage.sync.get(KEYS, decide);
   chrome.storage.onChanged.addListener((c, area) => {
-    if (area === 'sync' && (c.cookieMode || c.pauselist)) chrome.storage.sync.get(['cookieMode', 'pauselist'], decide);
+    if (area === 'sync' && KEYS.some(k => c[k])) chrome.storage.sync.get(KEYS, decide);
   });
 })();

@@ -20,15 +20,39 @@ function renderList(ulId, key, list) {
   });
 }
 
-chrome.storage.sync.get(['allowlist', 'pauselist', 'customSelectors', 'customDomains', 'cookieMode', 'adsMode', 'annoyMode'], s => {
+chrome.storage.sync.get(['allowlist', 'pauselist', 'cookielist', 'customSelectors', 'customDomains', 'cookieMode', 'adsMode', 'annoyMode'], s => {
   $('ads').checked = s.adsMode !== 'off';
   $('annoy').checked = s.annoyMode !== 'off';
   $('cookies').checked = s.cookieMode !== 'off';
   renderList('allow', 'allowlist', s.allowlist || []);
   renderList('pause', 'pauselist', s.pauselist || []);
+  renderList('cookiesites', 'cookielist', s.cookielist || []);
   $('selectors').value = s.customSelectors || '';
   $('domains').value = s.customDomains || '';
 });
+
+// Accepts "example.com", "www.example.com" or a full pasted address.
+function siteFrom(text) {
+  const t = text.trim();
+  if (!t) return null;
+  try {
+    const u = new URL(/^[a-z]+:\/\//i.test(t) ? t : 'https://' + t);
+    const h = u.hostname.replace(/^www\./, '');
+    return /^https?:$/.test(u.protocol) && h.includes('.') ? h : null;
+  } catch { return null; }
+}
+
+$('addcookie').onsubmit = async e => {
+  e.preventDefault();
+  const site = siteFrom($('cookiehost').value);
+  $('cookieerr').textContent = site ? '' : 'Enter a site like example.com';
+  if (!site) return;
+  const cur = (await chrome.storage.sync.get('cookielist')).cookielist || [];
+  const next = cur.includes(site) ? cur : cur.concat(site);
+  await chrome.storage.sync.set({ cookielist: next });
+  renderList('cookiesites', 'cookielist', next);
+  $('cookiehost').value = '';
+};
 
 $('ads').onchange = e => chrome.storage.sync.set({ adsMode: e.target.checked ? 'on' : 'off' });
 $('annoy').onchange = e => chrome.storage.sync.set({ annoyMode: e.target.checked ? 'on' : 'off' });

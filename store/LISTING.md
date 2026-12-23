@@ -36,7 +36,7 @@ POPUPS
 Stops "Get 10% off — enter your email" boxes, "How was your visit?" surveys, push-notification prompts and floating autoplay video players.
 
 COOKIE BANNERS
-Clicks "Reject all" for you on OneTrust, Cookiebot, TrustArc, Didomi, Usercentrics, Osano, CookieYes and 20 other consent platforms, then hides the banner and unlocks scrolling.
+Clicks "Reject all" for you on OneTrust, Cookiebot, TrustArc, Didomi, Usercentrics, Osano, CookieYes and 20 other consent platforms, then hides the banner and unlocks scrolling. You can exempt any site and answer its banner yourself.
 
 YOU'RE IN CONTROL
 • Each feature has its own on/off switch on the right-click menu.

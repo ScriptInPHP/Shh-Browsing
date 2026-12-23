@@ -5,7 +5,7 @@ A Chrome extension that quiets the web:
 - **Chat widgets.** One toolbar click hides every live-chat bubble and AI sales assistant (60+ vendors), invisible hover zones included.
 - **Ads & trackers.** Uses EasyList, EasyPrivacy and Peter Lowe's list, converted to Chrome's declarativeNetRequest rules and **rebuilt automatically every week** by GitHub Actions.
 - **Popups.** Blocks email/SMS signup boxes, surveys, push-notification prompts and floating autoplay video players.
-- **Cookie banners.** Clicks "Reject all" on 25+ consent platforms, then hides the banner.
+- **Cookie banners.** Clicks "Reject all" on 25+ consent platforms, then hides the banner. Can be turned off for individual sites (toolbar button right-click → Cookie banners, or Options).
 - **Per-site control.** "Always allow chat here" and "Pause all blocking here" on the right-click menu.
 - **Settings sync** across your computers through Chrome sync.
 
